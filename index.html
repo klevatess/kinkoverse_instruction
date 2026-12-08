@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinkoverse — инструкция для звёзд и организаторов</title>
+<meta name="description" content="Звезда комьюнити и кабинет организатора Kinkoverse: комьюнити, мероприятия, гости, вход по QR, баллы, ачивки.">
+<meta name="theme-color" content="#f6f2fc">
+<link rel="preload" href="manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Manrope;src:url(manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{--bg:#f6f2fc;--ink:#2a2340;--soft:#655d80;--vio:#7a5bd6;--vio2:#5a3fb8;--line:#e3daf5;--gold:#e8a900;--goldink:#8a6510;--goldbg:#fffaea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,.tag,.n,.toc summary{font-family:Manrope,system-ui,sans-serif}
+a{color:var(--vio2)}
+b{font-weight:650}
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 90% at 0% 0%,#ffd2e8 0,transparent 70%),radial-gradient(60% 80% at 100% 10%,#e1d4fa 0,transparent 70%),var(--bg);padding:48px 24px 32px;display:flex;gap:24px;align-items:center;justify-content:center}
+.hero-in{max-width:700px;flex:1}
+.tag{font-weight:800;letter-spacing:.14em;color:var(--goldink);font-size:12px}
+h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.08;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--soft);margin:0 0 24px}
+.art{width:min(42vw,440px);flex:none}
+.getstar{background:var(--goldbg);border:1.5px solid var(--gold);border-radius:18px;padding:18px 22px 8px;box-shadow:0 10px 24px -16px rgba(232,169,0,.7)}
+.getstar h2{font-size:20px;color:var(--goldink);margin:0 0 8px}
+.getstar ul{margin:0;padding-left:20px}
+.getstar li{margin-bottom:8px}
+.g{color:var(--goldink);font-weight:700}
+a.g{text-decoration:none;border-bottom:1px solid rgba(138,101,16,.35)}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px}
+.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-top:24px}
+.toc summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none;margin-bottom:6px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:10px;padding:7px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.toc a:hover{background:#ece4fb}
+.toc a b{color:var(--vio);min-width:20px;font-family:Manrope,sans-serif;font-weight:800}
+main{min-width:0;max-width:860px}
+.sec{background:#fff;border-radius:22px;padding:28px 32px;margin:24px 0 0;box-shadow:0 1px 2px rgba(60,30,120,.05)}
+.sec.cont{margin-top:12px}
+.sec h2{display:flex;gap:12px;align-items:baseline;font-size:26px;line-height:1.2;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid #f0d488}
+.n{font-weight:800;color:#c99510;font-size:28px}
+h3{font-size:18px;color:var(--vio2);margin:18px 0 6px}
+h3.sub{font-size:21px;color:var(--ink);margin-top:0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+ul,ol{padding-left:22px;margin:0 0 10px}
+li{margin-bottom:6px}
+li>ul{margin-top:6px}
+.why{background:var(--goldbg);border:1px solid #f0d488;border-radius:14px;padding:12px 18px;margin:0 0 16px}
+.why .t{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--goldink);margin-bottom:4px}
+.why ul{margin:0}
+.note{background:#f3eefc;border-left:4px solid var(--vio);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15.5px}
+.note.warn{background:#fff3d6;border-color:#d49b0a}
+.path{font-weight:600;color:var(--vio2)}
+.kbd{display:inline-block;background:#efe9fb;border-radius:6px;padding:0 6px;font-weight:600}
+.row,.side{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin:16px 0}
+.row.c{justify-content:center}
+.txt{flex:1 1 300px;min-width:0}
+.side>.txt{flex:1 1 320px}
+.figs{display:flex;flex-direction:column;gap:16px}
+figure{margin:0;width:230px;flex:none}
+figure picture{display:block}
+figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 16px -8px rgba(60,30,120,.25);cursor:zoom-in;background:#f3eefc}
+figure.tall img{aspect-ratio:600/1240;object-fit:cover;object-position:top}
+figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:6px;line-height:1.35}
+img[src*="img/ev_"],img[src*="link_form2"]{cursor:zoom-in}
+figure:has(img[src*="img/ev_"]),figure:has(img[src*="link_form2"]){width:300px}
+.stars{list-style:none;padding:0}
+.stars li{position:relative;padding-left:26px}
+.stars li:before{content:"✦";position:absolute;left:0;color:var(--vio)}
+.small{font-size:14px;color:var(--soft);margin:10px 0 0}
+footer{text-align:center;margin:32px 0 0;padding:18px;background:var(--goldbg);border:1px solid var(--gold);border-radius:999px}
+.new{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 8px;border-radius:999px;background:#1f9d63;color:#fff;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.toc a .new{margin-left:6px;font-size:10px;padding:1px 6px;align-self:center}
+.upd{font-size:13px;color:var(--soft)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(30,20,60,.8)}
+dialog img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:14px;cursor:zoom-out}
+@media (max-width:1079px){
+  .layout{display:block}
+  .toc{position:sticky;top:0;z-index:5;background:rgba(246,242,252,.94);backdrop-filter:blur(8px);margin:0 -16px;padding:0 16px;max-height:none;border-bottom:1px solid var(--line)}
+  .toc summary{padding:12px 0;margin:0}
+  .toc summary:after{content:" ▾";color:var(--vio)}
+  .toc details[open] summary:after{content:" ▴"}
+  .toc details[open] ol{max-height:70vh;overflow:auto;padding-bottom:10px}
+  main{max-width:none}
+}
+@media (max-width:720px){
+  .hero{flex-direction:column;padding:32px 16px 8px;align-items:stretch}
+  .art{width:100%;max-width:420px;align-self:center}
+  .lead{font-size:16.5px}
+  .getstar{padding:14px 16px 6px}
+  .sec{padding:20px 16px;border-radius:18px;margin-top:16px}
+  .sec h2{font-size:22px}
+  .n{font-size:24px}
+  .row,.side{gap:12px;justify-content:center}
+  .txt,.side>.txt{order:-1;flex-basis:100%}
+  .figs{display:contents}
+  figure{width:calc(50% - 6px)}
+  figure:has(img[src*="img/ev_"]),figure:has(img[src*="link_form2"]){width:100%}
+  footer{border-radius:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="tag">★ KINKOVERSE · ДЛЯ ЗВЁЗД И ОРГАНИЗАТОРОВ</div>
+    <h1>Звезда комьюнити и кабинет организатора</h1>
+    <p class="lead">Что даёт звезда, как вести комьюнити и мероприятия, записывать и отмечать гостей, писать им, работать с баллами и ачивками.</p>
+    <div class="getstar">
+      <h2>★ Как получить звезду</h2>
+      <ul>
+        <li>Напишите в Telegram <a class="g" href="https://t.me/ReddSpot">@ReddSpot</a>. Расскажите, <b class="g">какое комьюнити или мероприятия вы ведёте и от кого вы пришли</b>.</li>
+        <li>Это актуально и для <b>блогеров из комьюнити или фандомной среды</b>. Если сомневаетесь — всё равно напишите автору и спросите.</li>
+        <li>Заполните анкету в боте <a class="g" href="https://t.me/KinkoverseBot">@KinkoverseBot</a>.</li>
+        <li>Когда звезду зажгут, бот пришлёт сообщение. Дальше — <b>Профиль → Звезда</b> (<a href="#s2">раздел 2</a>). Скрыть звезду можно самому в любой момент.</li>
+      </ul>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 520 300" aria-hidden="true"><defs>
+<radialGradient id="p1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc2df"/><stop offset=".55" stop-color="#c79af0"/><stop offset="1" stop-color="#7a5bd6"/></radialGradient>
+<radialGradient id="p2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1c9"/><stop offset=".6" stop-color="#f2c45a"/><stop offset="1" stop-color="#c98a10"/></radialGradient>
+<radialGradient id="p3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e6ddff"/><stop offset=".6" stop-color="#9b7be8"/><stop offset="1" stop-color="#5a3fb8"/></radialGradient>
+<radialGradient id="p4" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe0ee"/><stop offset=".6" stop-color="#ff9ccb"/><stop offset="1" stop-color="#b8336f"/></radialGradient>
+<linearGradient id="rg"><stop offset="0" stop-color="#ff9ccb"/><stop offset="1" stop-color="#9b7be8"/></linearGradient></defs>
+<g fill="none" stroke="#cdbdf0" stroke-width="1.4"><ellipse cx="300" cy="160" rx="250" ry="95" transform="rotate(-14 300 160)"/><ellipse cx="300" cy="160" rx="175" ry="66" transform="rotate(-14 300 160)" stroke-dasharray="4 7"/></g>
+<g transform="rotate(-18 300 160)"><ellipse cx="300" cy="160" rx="132" ry="27" fill="none" stroke="url(#rg)" stroke-width="7"/></g>
+<circle cx="300" cy="160" r="84" fill="url(#p1)"/>
+<g transform="rotate(-18 300 160)"><path d="M168 160A132 27 0 0 0 432 160" fill="none" stroke="url(#rg)" stroke-width="7"/></g>
+<circle cx="88" cy="215" r="24" fill="url(#p2)"/><circle cx="470" cy="70" r="15" fill="url(#p4)"/><circle cx="170" cy="70" r="9" fill="url(#p3)"/>
+<path transform="translate(40 60) scale(1.1)" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" fill="#e8a900"/>
+<path transform="translate(470 250) scale(.8)" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" fill="#9b7be8"/>
+<path transform="translate(230 275) scale(.7)" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" fill="#ff9ccb"/>
+</svg>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Содержание">
+    <details open id="tocd"><summary>Содержание</summary>
+    <ol>
+      <li><a href="#s1"><b>1</b>Что такое звезда и что она даёт</a></li>
+      <li><a href="#s2"><b>2</b>Где включить звезду</a></li>
+      <li><a href="#s3"><b>3</b>Кабинет организатора</a></li>
+      <li><a href="#s4"><b>4</b>Как создать комьюнити</a></li>
+      <li><a href="#s5"><b>5</b>Как создать мероприятие</a></li>
+      <li><a href="#s6"><b>6</b>Как люди записываются</a></li>
+      <li><a href="#s7"><b>7</b>Вход: QR и код для новичков</a></li>
+      <li><a href="#s8"><b>8</b>Гости комьюнити и сообщение им</a></li>
+      <li><a href="#s9"><b>9</b>Баллы</a></li>
+      <li><a href="#s10"><b>10</b>Ачивки</a></li>
+      <li><a href="#s11"><b>11</b>Отзывы <span class="new">новое</span></a></li>
+    </ol>
+    </details>
+  </nav>
+
+  <main>
+    <section class="sec main-note">
+      <h2>Главное</h2>
+      <ul class="stars">
+        <li>Функционал достаточно простой. Если что-то непонятно — здесь полная инструкция.</li>
+        <li><b>Не обязательно читать всё, чтобы начать.</b></li>
+        <li>Инструкция нужна на случай, если появятся вопросы: найдите нужный раздел в содержании.</li>
+      </ul>
+      <p class="small">Скриншоты сделаны на тестовых данных: имена, комьюнити и мероприятия выдуманы. Нажмите на скриншот, чтобы открыть его крупно.</p>
+    </section>
+
+<section id="s1" class="sec">
+  <h2><span class="n">1</span>Что такое звезда и что она даёт</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>Вас сразу видно среди сотен анкет: золотая звезда на карте и в карточке.</li>
+    <li>Людям проще доверять: звезда = проверенный, известный член комьюнити.</li>
+    <li>Ваши каналы получают переходы прямо из анкеты.</li>
+    <li>Открывается всё для организаторов: комьюнити, мероприятия, гости, рассылки.</li>
+  </ul></div>
+  <ul>
+    <li><b>На карте</b> — золотая звезда вместо обычной фигуры и подпись под ником. В легенде карты: «Звезда — проверенный участник».</li>
+    <li><b>В карточке</b> — звезда у ника, подпись (до 25 знаков) и блок «Мероприятия и каналы».</li>
+    <li><b>Ссылки</b> — до 3 каналов / мероприятий в карточке. Их видят все соседи, даже до взаимного лайка. Видно число переходов.</li>
+    <li><b>Сообщения к лайкам — без лимита.</b> У обычных участников их число ограничено.</li>
+    <li><b>Комьюнити и мероприятия</b> — только у звёзд: кабинет организатора, календарь, список гостей, вход по QR, баллы, ачивки, рассылки.</li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/g_map_star.avif" type="image/avif"><img src="img/g_map_star.webp" width="600" height="1185" loading="lazy" decoding="async" alt="Звезда на карте"></picture><figcaption>Звезда на карте</figcaption></figure>
+    <figure><picture><source srcset="img/g_card_star.avif" type="image/avif"><img src="img/g_card_star.webp" width="600" height="1123" loading="lazy" decoding="async" alt="Карточка звезды: подпись и ссылки"></picture><figcaption>Карточка звезды: подпись и ссылки</figcaption></figure>
+    <figure><picture><source srcset="img/g_like_msg.avif" type="image/avif"><img src="img/g_like_msg.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Лайк с сообщением — «без ограничений»"></picture><figcaption>Лайк с сообщением — «без ограничений»</figcaption></figure>
+  </div>
+</section>
+
+<section id="s2" class="sec">
+  <h2><span class="n">2</span>Где включить звезду</h2>
+  <div class="side">
+    <figure class="tall"><picture><source srcset="img/g_star_tab.avif" type="image/avif"><img src="img/g_star_tab.webp" width="600" height="1500" loading="lazy" decoding="async" alt="Профиль → Звезда"></picture><figcaption>Профиль → Звезда</figcaption></figure>
+    <div class="txt">
+      <ul>
+        <li>Путь: <span class="path">Профиль → вкладка «★ Звезда»</span>. Вкладка появляется, когда звезду зажгли.</li>
+        <li><b>«Показывать звезду»</b> — переключатель. Выключили — звезды не видно на карте и в карточке, но кабинет остаётся.</li>
+        <li><b>«Подпись под ником»</b> — до 25 знаков. Сохраняется сама. На карте длинная подпись обрезается.</li>
+        <li><b>«Каналы» → «+ Добавить ссылку»</b> — подпись + ссылка (t.me/… или https://…). До 3 штук.</li>
+        <li>Владелец может отклонить ссылку, если она нарушает правила, — вы увидите пометку.</li>
+        <li>Внизу — превью: <b>«Так вас видно на карте»</b>.</li>
+        <li>Сверху — вход в <b>«★ Кабинет организатора»</b>.</li>
+      </ul>
+      <figure><picture><source srcset="img/g_link_form2.avif" type="image/avif"><img src="img/g_link_form2.webp" width="600" height="438" loading="lazy" decoding="async" alt="Новая ссылка: подпись и адрес"></picture><figcaption>Новая ссылка: подпись и адрес</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="s3" class="sec">
+  <h2><span class="n">3</span>Кабинет организатора</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>Комьюнити, мероприятия, гости, вход и команда — в одном месте, прямо в Telegram.</li>
+    <li>Команде не нужен ваш аккаунт: у помощников свои права.</li>
+    <li>Видно планы других организаторов — проще не ставить мероприятия на одну дату.</li>
+  </ul></div>
+  <ul>
+    <li><span class="path">Профиль → Звезда → «★ Кабинет организатора»</span> или <span class="path">Календарь → «★ Кабинет»</span>.</li>
+    <li>В календаре переключатель <b>«Гостям · Организаторам»</b>: во втором режиме видны мероприятия и планы всех организаторов.</li>
+    <li>Вверху кабинета: <span class="kbd">⟳</span> обновить, <span class="kbd">?</span> краткая справка, «Вернуться в Kinkoverse ›».</li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/g_cal_org.avif" type="image/avif"><img src="img/g_cal_org.webp" width="600" height="769" loading="lazy" decoding="async" alt="Календарь: «Организаторам» и «★ Кабинет»"></picture><figcaption>Календарь: «Организаторам» и «★ Кабинет»</figcaption></figure>
+    <figure><picture><source srcset="img/g_cab_home.avif" type="image/avif"><img src="img/g_cab_home.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Главная кабинета, внизу — меню разделов"></picture><figcaption>Главная кабинета, внизу — меню разделов</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Разделы кабинета (нижнее меню)</h3>
+  <ul>
+    <li><b>Комьюнити</b> — ваши комьюнити (до 3). Внутри: вкладки <b>Мероприятия</b> и <b>Гости</b>; <span class="kbd">⚙</span> — страница комьюнити и ссылка на неё для канала и постов.</li>
+    <li><b>Сканер</b> — вход гостей по QR и «Код для новичков» (<a href="#s7">раздел 7</a>). Есть только в Telegram на телефоне.</li>
+    <li><b>Помощники</b> — команда комьюнити:
+      <ul>
+        <li><b>Люди</b> — кто в команде и с какой ролью.</li>
+        <li><b>Роли</b> — «Организатор» (мероприятия, гости, рассылка, ачивки, команда) и «Помощник» (вход: сканер и вручную, Telegram гостей; только в день мероприятия). Можно создать свои роли.</li>
+        <li><b>Ссылки</b> — «+ Создать ссылку»: роль → все мероприятия или одно → сколько человек. Действует 7 дней, человек жмёт «Принять».</li>
+      </ul></li>
+    <li><b>Ачивки</b> — знаки комьюнити для гостей (<a href="#s10">раздел 10</a>).</li>
+    <li><b>Настройки</b> — скрыть комьюнити, переименовать роль «Помощник», удалить мероприятие.</li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/g_team_roles.avif" type="image/avif"><img src="img/g_team_roles.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Помощники → Роли"></picture><figcaption>Помощники → Роли</figcaption></figure>
+    <figure><picture><source srcset="img/g_team_link_new.avif" type="image/avif"><img src="img/g_team_link_new.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Ссылка в команду"></picture><figcaption>Ссылка в команду</figcaption></figure>
+    <figure><picture><source srcset="img/g_nav_set.avif" type="image/avif"><img src="img/g_nav_set.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Настройки"></picture><figcaption>Настройки</figcaption></figure>
+  </div>
+</section>
+
+<section id="s4" class="sec">
+  <h2><span class="n">4</span>Как создать комьюнити</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>У комьюнити своя страница в приложении: описание, ссылки, ближайшие мероприятия, открытые ачивки.</li>
+    <li>Прямую ссылку на страницу можно ставить в посты и канал.</li>
+    <li>Все гости всех ваших мероприятий собираются в одну базу комьюнити — по ней можно делать рассылку с объявлениями о новых мероприятиях.</li>
+    <li>Цвета комьюнити узнаются в календаре.</li>
+  </ul></div>
+  <div>
+    <div>
+      <ol>
+        <li>Кабинет → <b>«+ Создать комьюнити»</b>.</li>
+        <li><b>Шапка</b>: основной цвет, «вспышка», белый или чёрный текст. Превью сверху — так увидят гости.</li>
+        <li><b>Название</b> и <b>«Коротко о комьюнити»</b>: для кого, формат, правила.</li>
+        <li><b>Ссылки</b> — до 5, со своими названиями (канал, чат, сайт).</li>
+        <li><b>«Отправить на проверку»</b>. Решение придёт сообщением в боте.</li>
+      </ol>
+      <h3>Нюансы</h3>
+      <ul>
+        <li>До 3 комьюнити на звезду.</li>
+        <li>Мероприятия — только после одобрения комьюнити.</li>
+        <li>Каждая правка тоже на проверке; пока проверяют, все видят прежнюю версию.</li>
+        <li>Без точного адреса площадки: для безопасности — комьюнити видят все, кто видит ваши мероприятия или имеет ссылку на комьюнити. Без них ваше комьюнити нельзя найти в приложении.</li>
+        <li>Цвета комьюнити — это цвета всех его мероприятий.</li>
+        <li><span class="kbd">⚙</span> → «Ссылка на страницу для канала и постов».</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row c">
+    <figure class="tall"><picture><source srcset="img/g_pt_form.avif" type="image/avif"><img src="img/g_pt_form.webp" width="600" height="1740" loading="lazy" decoding="async" alt="Новое комьюнити"></picture><figcaption>Новое комьюнити</figcaption></figure>
+    <figure><picture><source srcset="img/g_cab_review.avif" type="image/avif"><img src="img/g_cab_review.webp" width="600" height="846" loading="lazy" decoding="async" alt="«На проверке»"></picture><figcaption>«На проверке»</figcaption></figure>
+    <figure><picture><source srcset="img/g_pt_guestview.avif" type="image/avif"><img src="img/g_pt_guestview.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Страница комьюнити глазами гостя"></picture><figcaption>Страница комьюнити глазами гостя</figcaption></figure>
+  </div>
+</section>
+
+<section id="s5" class="sec">
+  <h2><span class="n">5</span>Как создать мероприятие</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>Мероприятие попадает в <b>календарь</b> людей рядом — его находят те, кто вас ещё не знает.</li>
+    <li><b>Дайджест по понедельникам</b>: бот присылает людям список мероприятий недели в пределах 100 км от их точки, с кнопками. Ваше мероприятие попадает туда само — тем, кто может видеть его по фильтрам мероприятия (аудитория, «Только для отмеченных»).</li>
+    <li>Над календарём — блок <b>«На этой неделе»</b> с ближайшими мероприятиями.</li>
+    <li>Заявки, напоминания, статистика и список гостей — без ручной переписки.</li>
+  </ul></div>
+  <ul>
+    <li><span class="path">Кабинет → комьюнити → Мероприятия → «+ Создать мероприятие»</span>.</li>
+    <li><b>Лимиты</b>: до 10 в неделю на комьюнити и до 30 у вас всего (пн–вс, по дате мероприятия).</li>
+    <li><b>«⧉ Скопировать»</b> под карточкой — новое мероприятие с теми же настройками.</li>
+  </ul>
+  <div class="row">
+    <figure><picture><source srcset="img/ev_a.avif" type="image/avif"><img src="img/ev_a.webp" width="600" height="1138" loading="lazy" decoding="async" alt="Кто видит · название · время · описание"></picture><figcaption>Кто видит · название · время · описание</figcaption></figure>
+    <div class="txt">
+      <ul>
+        <li><b>Кто видит</b>: «Все — после проверки» или <b>«Только организаторы — план»</b>. План гостям не виден, проверки нет; другие организаторы видят дату, время, комьюнити и название. Опубликовать можно потом.</li>
+        <li><b>Время</b>: «Начало» и «Конец»; конец может быть после полуночи.</li>
+        <li><b>Часовой пояс</b>: гости в другом поясе увидят и своё время.</li>
+        <li><b>Описание</b>: формат, дресс-код, цена, правила.</li>
+        <li><b>Ссылка на пост</b> → кнопка «Пост ↗». <b>«Вступить в комьюнити»</b> → кнопка «Вступить». Обе необязательны.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Место и аудитория</h3>
+  <div class="row">
+    <figure><picture><source srcset="img/ev_b.avif" type="image/avif"><img src="img/ev_b.webp" width="600" height="869" loading="lazy" decoding="async" alt="Превью карточки · место · аудитория"></picture><figcaption>Превью карточки · место · аудитория</figcaption></figure>
+    <div class="txt">
+      <ul>
+        <li><b>Место</b>: «Вокруг меня» или «В другом месте» (точка на карте). Гости видят область ~30 км, точный адрес — в вашем посте.</li>
+        <li><b>Место решает, кто увидит мероприятие</b>: от него считается расстояние в календаре и дайджесте. Понедельничный дайджест получат люди в пределах 100 км от места — из тех, кто может видеть мероприятие по его фильтрам. Ставьте точку там, где проходит мероприятие, а не там, где вы сейчас.</li>
+        <li><b>Аудитория</b>: ваши чаты, «Вселенная», «Открытый космос». Чем шире — тем больше людей увидят.</li>
+        <li>Ниже — оценка: сколько человек в аудитории и сколько из них в городе и рядом (до 50 км).</li>
+        <li><b>«Так увидят карточку»</b> — живое превью.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <figure><picture><source srcset="img/g_cal_guest.avif" type="image/avif"><img src="img/g_cal_guest.webp" width="600" height="1000" loading="lazy" decoding="async" alt="Календарь гостя: «На этой неделе»"></picture><figcaption>Календарь гостя: «На этой неделе»</figcaption></figure>
+    <div class="txt">
+      <ul>
+        <li>Так гость видит ваши мероприятия: блок «На этой неделе» и месяц с точками.</li>
+        <li>Сверху — фильтр расстояния и «от моей точки»: далёкие мероприятия гость может скрыть.</li>
+        <li>Дайджест можно выключить у себя в настройках, по умолчанию он включён.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Вход, закрытое мероприятие, «Что дальше»</h3>
+  <div class="row">
+    <figure><picture><source srcset="img/ev_c.avif" type="image/avif"><img src="img/ev_c.webp" width="600" height="1192" loading="lazy" decoding="async" alt="Вход · баллы · после «Записаться»"></picture><figcaption>Вход · баллы · после «Записаться»</figcaption></figure>
+    <div class="txt">
+      <ul>
+        <li><b>Вход</b>:
+          <ul><li>«Запись с подтверждением» — гость попадает в список только после вашего подтверждения.</li>
+          <li>«Свободный вход» — все записавшиеся тут же попадают в список гостей.</li></ul></li>
+        <li><b>«Другое количество баллов»</b> — вместо обычных 10 за вход (0–100). Подробно — <a href="#s9">раздел 9</a>.</li>
+        <li><b>Админ, которому пишут гости</b> — публичный @username. Без него «Записаться» не сработает.</li>
+        <li><b>Шторка «Что дальше»</b>: вкл — после «Записаться» гость видит ваш текст и кнопку «Написать организатору»; выкл — сразу открывается чат с админом.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <figure><picture><source srcset="img/ev_gate.avif" type="image/avif"><img src="img/ev_gate.webp" width="600" height="423" loading="lazy" decoding="async" alt="«Только для отмеченных» включено"></picture><figcaption>«Только для отмеченных» включено</figcaption></figure>
+    <div class="txt">
+      <h3>«Только для отмеченных»</h3>
+      <ul>
+        <li><b>Отмеченные</b> — люди, которым уже отмечали вход на мероприятиях в Kinkoverse (у любых организаторов).</li>
+        <li>Вы задаёте: <b>«Отметок не меньше»</b> (сколько посещений) и <b>«От организаторов не меньше»</b> (у скольких разных).</li>
+        <li>Остальные увидят «Закрытое мероприятие» и дату — без названия и описания.</li>
+        <li>Ваша ссылка на мероприятие и список гостей открывают его всегда.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Шторка «Что дальше» и отправка</h3>
+  <div class="row">
+    <figure><picture><source srcset="img/ev_d.avif" type="image/avif"><img src="img/ev_d.webp" width="600" height="608" loading="lazy" decoding="async" alt="Превью шторки в форме"></picture><figcaption>Превью шторки в форме</figcaption></figure>
+    <figure><picture><source srcset="img/g_ev_signed.avif" type="image/avif"><img src="img/g_ev_signed.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Шторка у гостя после «Записаться»"></picture><figcaption>Шторка у гостя после «Записаться»</figcaption></figure>
+    <div class="txt">
+      <ul>
+        <li><b>Текст шторки</b> — что сделать после записи: оплатить, прислать скрин. Нечего сказать — «Увидимся на мероприятии». Можно добавить 2 кнопки со ссылками.</li>
+        <li>«Написать организатору» открывает чат админа с готовым сообщением: мероприятие, дата, ник, ссылка на заявку.</li>
+        <li><b>«Пригласить прошлых гостей»</b> — приглашения тем, кто уже приходил на мероприятия комьюнити.</li>
+        <li><b>«Отправить на проверку»</b>. Бот напишет о решении.</li>
+      </ul>
+      <div class="note warn">Правка опубликованного — тоже через проверку; пока проверяют, все видят прежнюю версию. Удалить опубликованное — через владельца.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Страница мероприятия в кабинете</h3>
+  <ul>
+    <li>Вкладки: <b>Описание · Гости · Помощники · Статистика · Рассылка</b>.</li>
+    <li><b>ID</b> мероприятия — «копировать». Если что-то пошло не так, пришлите его админу Kinkoverse.</li>
+    <li><b>«Баллы за вход · Изменить»</b> — до 7 дней после мероприятия.</li>
+    <li><b>«Открыть как гость»</b> — проверить, как видят гости. <b>«Ссылка на мероприятие»</b> — скопировать, поделиться, видно, кто пришёл по ней.</li>
+    <li><span class="kbd">⋯</span> → <b>«Изменить»</b> — правка, уходит на проверку.</li>
+    <li><span class="kbd">⋯</span> → <b>«Скрыть от человека…»</b> — выберите нежелательного гостя: он не увидит это мероприятие («Это») или все ваши («Все мои»). Он не узнает: для него мероприятия просто нет. Вернуть — в «Настройках».</li>
+    <li><b>Статистика</b>: открыли страницу, перешли по ссылке, записались, «Интересно», кто идёт по ролям, новички.</li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/g_pt_events.avif" type="image/avif"><img src="img/g_pt_events.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Мероприятия комьюнити"></picture><figcaption>Мероприятия комьюнити</figcaption></figure>
+    <figure><picture><source srcset="img/g_ev_more.avif" type="image/avif"><img src="img/g_ev_more.webp" width="600" height="1298" loading="lazy" decoding="async" alt="⋯ — Изменить / Скрыть"></picture><figcaption>⋯ — Изменить / Скрыть</figcaption></figure>
+    <figure><picture><source srcset="img/g_ev_hide.avif" type="image/avif"><img src="img/g_ev_hide.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Скрыть от человека"></picture><figcaption>Скрыть от человека</figcaption></figure>
+    <figure><picture><source srcset="img/g_ev_stats.avif" type="image/avif"><img src="img/g_ev_stats.webp" width="600" height="1231" loading="lazy" decoding="async" alt="Статистика"></picture><figcaption>Статистика</figcaption></figure>
+  </div>
+</section>
+
+<section id="s6" class="sec">
+  <h2><span class="n">6</span>Как люди записываются</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>Заявки собираются в одном списке вместо десятков переписок.</li>
+    <li>О новой заявке бот пишет вам и команде — кнопка «Открыть заявки».</li>
+    <li>Видно, сколько человек записались и сколько интересуются, — проще планировать.</li>
+  </ul></div>
+  <ul>
+    <li>Гость находит мероприятие в <b>Календаре</b>, в дайджесте или по вашей ссылке и жмёт:
+      <ul><li><b>«Интересно»</b> — просто интерес: придёт напоминание, вы видите только число;</li>
+      <li><b>«Записаться»</b> — заявка в список гостей. Видит вашу шторку «Что дальше» и пишет админу.</li></ul></li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/g_ev_guest.avif" type="image/avif"><img src="img/g_ev_guest.webp" width="600" height="1354" loading="lazy" decoding="async" alt="Мероприятие глазами гостя"></picture><figcaption>Мероприятие глазами гостя</figcaption></figure>
+    <figure><picture><source srcset="img/g_ev_guests.avif" type="image/avif"><img src="img/g_ev_guests.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Гости → Заявки"></picture><figcaption>Гости → Заявки</figcaption></figure>
+    <figure><picture><source srcset="img/g_cab_ev.avif" type="image/avif"><img src="img/g_cab_ev.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Описание в кабинете"></picture><figcaption>Описание в кабинете</figcaption></figure>
+  </div>
+  <h3>Вкладка «Гости» мероприятия</h3>
+  <ul>
+    <li><b>Заявки</b> → «Подтвердить» (или «Подтвердить всех»). Человек получит сообщение в боте.</li>
+    <li><b>В списке · Пришли · Ещё нет</b> — поиск по нику или @username.</li>
+    <li>Нажмите на человека: анкета, Telegram (если есть @username), «Убрать из списка гостей…».</li>
+    <li><b>«Пригласить весь чат…»</b> — всех участников Kinkoverse из вашего чата; «Буду» = сразу в списке.</li>
+  </ul>
+</section>
+
+<section id="s7" class="sec">
+  <h2><span class="n">7</span>Вход: QR и ручная отметка</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>Скан QR вместо поиска по спискам.</li>
+    <li>Каждый вход копится: из отметок строится база гостей комьюнити (<a href="#s8">раздел 8</a>) и баллы (<a href="#s9">раздел 9</a>).</li>
+    <li>Гости получают отметки «вживую» и знак «проверено вживую» — им есть смысл приходить.</li>
+  </ul></div>
+  <ul>
+    <li>Гость открывает <span class="path">Профиль → «Мой QR»</span>.</li>
+    <li>Вы или помощник с правом на сканер: <span class="path">Кабинет → Сканер</span> → комьюнити (видно «сегодня: …») → <b>«Сканировать QR»</b>. Можно и камерой телефона.</li>
+    <li>Сканер покажет: вход отмечен / уже отмечен / заявка не подтверждена («Подтвердить и отметить вход…») / код устарел.</li>
+    <li><b>Нет сети или QR не читается</b> — если человек уже есть в списке гостей: <span class="path">Гости → Ещё нет → «Отметить вход»</span>.</li>
+    <li><b>Ошиблись</b> — человек в «Пришли» → «Отменить вход» (6 часов с момента входа).</li>
+    <li>Отмечать вход можно только в день мероприятия.</li>
+  </ul>
+  <div class="note"><b>Отметка входа имеет смысл даже для тех, кто не зарегистрирован в приложении:</b> гостям — баллы и отметки вживую (знак «проверено вживую»); организаторам — список гостей комьюнити и рассылка по нему. А люди, пришедшие через код для новичков, помогают расти приложению, так как его аудитория растёт через сарафанное радио.</div>
+  <div class="row c">
+    <figure><picture><source srcset="img/g_myqr.avif" type="image/avif"><img src="img/g_myqr.webp" width="600" height="1115" loading="lazy" decoding="async" alt="«Мой QR» гостя"></picture><figcaption>«Мой QR» гостя</figcaption></figure>
+    <figure><picture><source srcset="img/g_scan1.avif" type="image/avif"><img src="img/g_scan1.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Сканер"></picture><figcaption>Сканер</figcaption></figure>
+    <figure><picture><source srcset="img/g_not_tab.avif" type="image/avif"><img src="img/g_not_tab.webp" width="600" height="1045" loading="lazy" decoding="async" alt="Ещё нет → «Отметить вход»"></picture><figcaption>Ещё нет → «Отметить вход»</figcaption></figure>
+    <figure><picture><source srcset="img/g_came_tab.avif" type="image/avif"><img src="img/g_came_tab.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Пришли"></picture><figcaption>Пришли</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Код для новичков</h3>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>Гость без Kinkoverse проходит так же быстро, как с ним.</li>
+    <li>Новичок сразу попадает в базу гостей комьюнити — ему можно написать потом.</li>
+    <li>Новички через код приходят в Kinkoverse и помогают приложению расти — а с ним растёт аудитория ваших мероприятий.</li>
+  </ul></div>
+  <div class="side">
+    <figure><picture><source srcset="img/g_scan_new.avif" type="image/avif"><img src="img/g_scan_new.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Сканер → «Код для новичков»"></picture><figcaption>Сканер → «Код для новичков»</figcaption></figure>
+    <div class="txt">
+      <ul>
+        <li><span class="path">Сканер → «Код для новичков»</span>, гость наводит камеру телефона.</li>
+        <li>Открывается чат с ботом (нужен только работающий Telegram). Человек сразу в списке гостей, вход отмечен.</li>
+        <li>Анкету он заполнит потом; пока вместо ника — имя из Telegram.</li>
+        <li>Код меняется сам: по таймеру и после 2 человек.</li>
+        <li>Если гость отсканировал уже сменившийся код, на экране появится <b>«Код сменился — впустить?»</b> → «Впустить» или «Не пускать».</li>
+      </ul>
+      <h3>После входа</h3>
+      <ul>
+        <li>Гость в «Пришли»: «Выдать ачивку», «Отменить вход».</li>
+        <li><b>Рассылка</b> мероприятия: до 5 сообщений до 1000 знаков подтверждённым гостям (вход со двора, правила). Текст удаляется через сутки после мероприятия.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row c">
+    <figure><picture><source srcset="img/g_came_person.avif" type="image/avif"><img src="img/g_came_person.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Гость из «Пришли»"></picture><figcaption>Гость из «Пришли»</figcaption></figure>
+    <figure><picture><source srcset="img/g_ev_bc.avif" type="image/avif"><img src="img/g_ev_bc.webp" width="600" height="1077" loading="lazy" decoding="async" alt="Рассылка гостям мероприятия"></picture><figcaption>Рассылка гостям мероприятия</figcaption></figure>
+  </div>
+</section>
+
+<section id="s8" class="sec">
+  <h2><span class="n">8</span>Гости комьюнити и сообщение им</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>Все, кто когда-либо приходил, — в одном списке, без таблиц и чатов.</li>
+    <li>Видно постоянных гостей и тех, кто давно не был.</li>
+    <li>Можно позвать прошлых гостей на следующее мероприятие одним сообщением от бота.</li>
+  </ul></div>
+  <div class="side">
+    <div class="figs"><figure class="tall"><picture><source srcset="img/g_pt_guests.avif" type="image/avif"><img src="img/g_pt_guests.webp" width="600" height="1538" loading="lazy" decoding="async" alt="Комьюнити → Гости"></picture><figcaption>Комьюнити → Гости</figcaption></figure>
+    <figure><picture><source srcset="img/g_pbc.avif" type="image/avif"><img src="img/g_pbc.webp" width="600" height="1115" loading="lazy" decoding="async" alt="«Написать гостям»"></picture><figcaption>«Написать гостям»</figcaption></figure></div>
+    <div class="txt">
+      <h3>Список гостей</h3>
+      <ul>
+        <li><span class="path">Кабинет → комьюнити → вкладка «Гости»</span>.</li>
+        <li>Все, кому отмечали вход: QR, вручную, код для новичков.</li>
+        <li>Фильтр: <b>«Все мероприятия»</b> или <b>«Выбрать»</b> конкретные.</li>
+        <li>Сортировка: <b>«Недавние визиты»</b> или <b>«По баллам»</b>.</li>
+        <li>У каждого: возраст, роль, сколько раз приходил(а), последний визит, баллы, «Анкета ›».</li>
+      </ul>
+      <h3>«Написать гостям»</h3>
+      <ol>
+        <li>Выберите фильтр (все или нужные мероприятия).</li>
+        <li><b>«Написать гостям»</b> → текст до 1000 знаков, ссылки можно.</li>
+        <li><b>«Отправить на проверку»</b> — сначала проверяет владелец.</li>
+        <li>После одобрения бот отправит всем, кто приходил (по фильтру).</li>
+      </ol>
+      <ul>
+        <li>До <b>2 рассылок в неделю</b> на комьюнити.</li>
+        <li>Пока ждёт проверки, можно отозвать. Статус и сколько доставлено — там же.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s9" class="sec">
+  <h2><span class="n">9</span>Баллы</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li><b>Организаторам</b>: видно ядро комьюнити — кто ходит чаще всех.</li>
+    <li>Готовая основа для программы лояльности: бесплатный напиток, скидка на вход, ранняя запись, особая ачивка.</li>
+    <li>Можно поощрять нужное: больше баллов за мастер-класс или будний вечер.</li>
+    <li><b>Гостям</b>: постоянство вознаграждается — организатор может дать бонус тем, кто ходит регулярно.</li>
+  </ul></div>
+  <div class="side">
+    <figure class="tall"><picture><source srcset="img/g_pt_guests.avif" type="image/avif"><img src="img/g_pt_guests.webp" width="600" height="1538" loading="lazy" decoding="async" alt="Гости «По баллам»"></picture><figcaption>Гости «По баллам»</figcaption></figure>
+    <div class="txt">
+      <ul>
+        <li><b>10 баллов</b> за каждый отмеченный вход.</li>
+        <li>Другое число (0–100): в форме мероприятия — «Другое количество баллов».</li>
+        <li>Ачивка может давать свои баллы (<a href="#s10">раздел 10</a>).</li>
+        <li>Отменили вход — баллы снимаются.</li>
+        <li>Баллы <b>у каждого комьюнити свои</b>.</li>
+        <li>Видят только организаторы комьюнити и владелец. <b>Гостям баллы пока не видны. Функционал в тестировании.</b></li>
+        <li>Где смотреть: <span class="path">Комьюнити → Гости → «По баллам»</span>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s10" class="sec">
+  <h2><span class="n">10</span>Ачивки</h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li><b>Гостям</b>: память о мероприятии в анкете и повод собрать коллекцию — прийти ещё.</li>
+    <li>Ачивка в анкете показывает, что человек бывает на мероприятиях, — это вызывает доверие.</li>
+    <li><b>Организаторам</b>: бесплатная реклама. Ачивку видят в анкете гостя, нажимают — и переходят на страницу вашего комьюнити.</li>
+    <li>В ачивки можно ставить забавные иконки, названия и описания и выдавать их не только за посещения, но и за необычные действия участников. Можно создать персональную ачивку.</li>
+    <li>Ачивка может давать баллы — поощрение за особое участие.</li>
+  </ul></div>
+  <ul>
+    <li><span class="path">Кабинет → Ачивки → комьюнити → «+ Создать ачивку»</span>. До 25 на комьюнити.</li>
+    <li>Картинка — квадрат, без лиц людей и чужих логотипов. Название, описание, «Баллы» (0–100).</li>
+    <li><b>«Открытая»</b> — видна всем на странице комьюнити; закрытую видят только те, у кого она есть.</li>
+    <li>Ачивку проверяет владелец.</li>
+    <li>Человек сам решает, какие ачивки показывать в профиле. Другие пользователи видят их в его анкете, могут нажать и перейти на страницу комьюнити (если комьюнити не скрыто).</li>
+    <li>Выдать: <span class="path">Гости мероприятия → Пришли → человек → «Выдать ачивку»</span>. Только тем, кто пришёл, одна каждому; в день мероприятия и 7 дней после.</li>
+  </ul>
+  <div class="row c">
+    <figure class="tall"><picture><source srcset="img/g_ach_form.avif" type="image/avif"><img src="img/g_ach_form.webp" width="600" height="1712" loading="lazy" decoding="async" alt="Новая ачивка"></picture><figcaption>Новая ачивка</figcaption></figure>
+    <figure><picture><source srcset="img/g_ach_list.avif" type="image/avif"><img src="img/g_ach_list.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Ачивки комьюнити"></picture><figcaption>Ачивки комьюнити</figcaption></figure>
+    <figure><picture><source srcset="img/g_give.avif" type="image/avif"><img src="img/g_give.webp" width="600" height="1298" loading="lazy" decoding="async" alt="«Выдать ачивку»"></picture><figcaption>«Выдать ачивку»</figcaption></figure>
+    <figure><picture><source srcset="img/g_ach_open.avif" type="image/avif"><img src="img/g_ach_open.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Ачивка в анкете гостя → «Ваксплейная ›»"></picture><figcaption>Ачивка в анкете гостя → «Ваксплейная ›»</figcaption></figure>
+  </div>
+</section>
+
+
+<section id="s11" class="sec">
+  <h2><span class="n">11</span>Отзывы <span class="new">новое</span></h2>
+  <div class="why"><b class="t">Чем это полезно</b><ul>
+    <li>Новичкам проще решиться прийти: они читают, как всё проходит, от живых гостей.</li>
+    <li>Вы получаете обратную связь: что понравилось, что улучшить.</li>
+    <li>Все отзывы сначала приходят вам — негатив не публикуется без вашего решения.</li>
+    <li>Хорошие отзывы можно показать в канале: есть ссылка прямо на отзывы комьюнити.</li>
+    <li>Гостю одобренный отзыв о мероприятии засчитывается как посещение: отметка вживую и баллы.</li>
+  </ul></div>
+  <ul>
+    <li>Отзывы бывают <b>о мероприятии</b> и <b>о комьюнити в целом</b>.</li>
+    <li>Где их видят: <span class="path">Календарь → «Отзывы»</span> (общая лента, зелёное число — новые), внизу страницы прошедшего мероприятия и на странице комьюнити — вкладка «Отзывы».</li>
+    <li>Отзывы закрытых мероприятий посторонние не видят.</li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/rv_cal.avif" type="image/avif"><img src="img/rv_cal.webp" width="600" height="431" loading="lazy" decoding="async" alt="Календарь → «Отзывы»"></picture><figcaption>Календарь → «Отзывы»</figcaption></figure>
+    <figure><picture><source srcset="img/rv_feed.avif" type="image/avif"><img src="img/rv_feed.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Лента отзывов"></picture><figcaption>Лента отзывов</figcaption></figure>
+    <figure><picture><source srcset="img/rv_party.avif" type="image/avif"><img src="img/rv_party.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Страница комьюнити → «Отзывы»"></picture><figcaption>Страница комьюнити → «Отзывы»</figcaption></figure>
+    <figure><picture><source srcset="img/rv_evpage.avif" type="image/avif"><img src="img/rv_evpage.webp" width="600" height="814" loading="lazy" decoding="async" alt="Отзывы на странице мероприятия"></picture><figcaption>Отзывы на странице мероприятия</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Как гость оставляет отзыв</h3>
+  <ul>
+    <li><span class="path">Календарь → «Отзывы» → «Оставить отзыв»</span> (или кнопка на странице мероприятия / комьюнити).</li>
+    <li>Выбирает комьюнити → <b>«О комьюнити»</b> или <b>«О мероприятии»</b> → текст от 55 до 5000 знаков. Черновик сохраняется на телефоне.</li>
+    <li><b>«Анонимно»</b> — для всех «Аноним», но организаторы и модераторы видят ник.</li>
+    <li>Изменить можно в течение часа, пока отзыв никто не открыл. Свои отзывы и их статус — во вкладке «Мои».</li>
+  </ul>
+  <h3>Кто может написать</h3>
+  <ul>
+    <li>Заполненная анкета: «О себе» больше 250 знаков, от 300 ответов в чек-листе, от 15 интересов.</li>
+    <li><b>О мероприятии</b> — в течение 30 дней после него, если у мероприятия включены отзывы. Гость, которому отметили вход, может написать и при выключенных.</li>
+    <li><b>О комьюнити</b> — один отзыв в месяц, если человек видит мероприятия комьюнити и отзывы о нём включены.</li>
+    <li>Команда комьюнити не пишет отзывы о своём комьюнити.</li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/rv_form.avif" type="image/avif"><img src="img/rv_form.webp" width="600" height="1368" loading="lazy" decoding="async" alt="Новый отзыв"></picture><figcaption>Новый отзыв</figcaption></figure>
+    <figure><picture><source srcset="img/rv_mine.avif" type="image/avif"><img src="img/rv_mine.webp" width="600" height="1000" loading="lazy" decoding="async" alt="«Мои» — статус отзыва"></picture><figcaption>«Мои» — статус отзыва</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Проверка отзывов в кабинете</h3>
+  <ul>
+    <li><span class="path">Кабинет → комьюнити → вкладка «Отзывы»</span>. Доступна звезде, «Организатору» и ролям с правом «Отзывы» (<a href="#s3">раздел 3</a>).</li>
+    <li><b>Новые</b> → «Одобрить» или «Отклонить…». Раз в час бот присылает сводку о новых отзывах.</li>
+    <li>Одобренный отзыв дальше проверяет модератор Kinkoverse, только потом он публикуется. Автору бот пишет о каждом решении.</li>
+    <li>Одобрение отзыва о мероприятии ставит гостю отметку входа, если её не было: отметка вживую и баллы. За отзыв о комьюнити отметки и баллов нет.</li>
+    <li><b>Отклонить</b>: причина необязательна (до 300 знаков). Автор узнает, что отклонил организатор.</li>
+    <li>Для отзыва о комьюнити можно <b>запретить автору писать отзывы о комьюнити</b>. Он об этом не узнает. Снять запрет — <span class="path">⚙ → «Запрет на отзывы»</span>.</li>
+    <li>Резкие слова не блокируются — такие отзывы помечены ⚠, решение за вами.</li>
+    <li><b>Решённые</b>: опубликованные — «Ссылка на отзыв» и «Удалить…»; отклонённые хранятся 7 дней.</li>
+    <li><b>«Ссылка на отзывы комьюнити»</b> — для постов: откроет страницу комьюнити сразу на отзывах.</li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/rv_cab.avif" type="image/avif"><img src="img/rv_cab.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Кабинет → «Отзывы» → Новые"></picture><figcaption>Кабинет → «Отзывы» → Новые</figcaption></figure>
+    <figure><picture><source srcset="img/rv_rej.avif" type="image/avif"><img src="img/rv_rej.webp" width="600" height="683" loading="lazy" decoding="async" alt="Отклонить: причина и запрет"></picture><figcaption>Отклонить: причина и запрет</figcaption></figure>
+    <figure><picture><source srcset="img/rv_done.avif" type="image/avif"><img src="img/rv_done.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Решённые"></picture><figcaption>Решённые</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec cont">
+  <h3 class="sub">Как включить и выключить</h3>
+  <ul>
+    <li><b>Мероприятие</b>: в форме — «Гости могут оставить отзыв». У новых включено, у старых — выключено. Переключить в любой момент — <span class="path">страница мероприятия в кабинете → «Отзывы гостей»</span>.</li>
+    <li><b>Комьюнити</b>: <span class="path">⚙ → «Отзывы о комьюнити»</span>. Включается сразу, без проверки.</li>
+    <li>Выключили — новых отзывов нет, опубликованные остаются.</li>
+  </ul>
+  <div class="row c">
+    <figure><picture><source srcset="img/rv_evform.avif" type="image/avif"><img src="img/rv_evform.webp" width="600" height="162" loading="lazy" decoding="async" alt="Форма мероприятия → «Отзывы»"></picture><figcaption>Форма мероприятия → «Отзывы»</figcaption></figure>
+    <figure><picture><source srcset="img/rv_evcab.avif" type="image/avif"><img src="img/rv_evcab.webp" width="600" height="1154" loading="lazy" decoding="async" alt="Страница мероприятия → «Отзывы гостей»"></picture><figcaption>Страница мероприятия → «Отзывы гостей»</figcaption></figure>
+    <figure><picture><source srcset="img/rv_set.avif" type="image/avif"><img src="img/rv_set.webp" width="600" height="308" loading="lazy" decoding="async" alt="⚙ комьюнити → «Отзывы»"></picture><figcaption>⚙ комьюнити → «Отзывы»</figcaption></figure>
+  </div>
+</section>
+
+    <footer>Вопросы и предложения по функционалу приложения — <a href="https://t.me/ReddSpot"><b>@ReddSpot</b></a><br><span class="upd">Обновлено: 8 декабря 2026</span></footer>
+  </main>
+</div>
+
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+(function(){var d=document.getElementById('zoom'),z=d.querySelector('img');
+document.addEventListener('click',function(e){var t=e.target;
+if(t.tagName==='IMG'&&t.closest('figure')){z.src=t.currentSrc||t.src;z.alt=t.alt;d.showModal();}
+else if(d.open&&(t===d||t===z)){d.close();}});
+var td=document.getElementById('tocd');if(window.matchMedia('(max-width:1079px)').matches)td.removeAttribute('open');
+td.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width:1079px)').matches)td.removeAttribute('open');});
+})();
+</script>
+</body>
+</html>
